@@ -169,6 +169,11 @@ class BaseDecodeHead(BaseModule, metaclass=ABCMeta):
         """Placeholder of forward function."""
         pass
 
+    @abstractmethod
+    def forward_feat(self, inputs):
+        """Placeholder of forward function."""
+        pass
+
     def forward_train(self,
                       inputs,
                       img_metas,

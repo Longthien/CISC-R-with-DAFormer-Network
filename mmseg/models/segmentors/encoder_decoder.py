@@ -80,7 +80,13 @@ class EncoderDecoder(BaseSegmentor):
             mode='bilinear',
             align_corners=self.align_corners)
         return out
+    def forward_feat(self, img, img_metas):
+        """Placeholder for encode images with backbone and decode into a
+        semantic segmentation map of the same size as input."""
+        x = self.extract_feat(img)
+        feat = self.decode_head.forward_feat(x)
 
+        return feat
     def _decode_head_forward_train(self,
                                    x,
                                    img_metas,
@@ -155,7 +161,7 @@ class EncoderDecoder(BaseSegmentor):
 
         losses = dict()
         if return_feat:
-            losses['features'] = x
+            losses['features'] = self.decode_head.forward_feat(x)
 
         loss_decode = self._decode_head_forward_train(x, img_metas,
                                                       gt_semantic_seg,

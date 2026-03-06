@@ -16,6 +16,7 @@ HEADS = MODELS
 LOSSES = MODELS
 SEGMENTORS = MODELS
 UDA = MODELS
+CISCR = MODELS
 
 
 def build_backbone(cfg):
@@ -53,6 +54,11 @@ def build_train_model(cfg, train_cfg=None, test_cfg=None):
         cfg.uda['max_iters'] = cfg.runner.max_iters
         return UDA.build(
             cfg.uda, default_args=dict(train_cfg=train_cfg, test_cfg=test_cfg))
+    elif 'ciscr' in cfg:
+        cfg.ciscr['model'] = cfg.model
+        # cfg.ciscr['max_iters'] = cfg.runner.max_iters
+        return CISCR.build(
+            cfg.ciscr, default_args=dict(train_cfg=train_cfg, test_cfg=test_cfg))
     else:
         return SEGMENTORS.build(
             cfg.model,

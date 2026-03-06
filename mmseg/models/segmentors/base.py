@@ -45,6 +45,11 @@ class BaseSegmentor(BaseModule, metaclass=ABCMeta):
         semantic segmentation map of the same size as input."""
         pass
 
+    # @abstractmethod
+    # def forward_feat(self, img, img_metas):
+    #     """Placeholder for encode images with backbone and decode into a
+    #     semantic segmentation map of the same size as input."""
+    #     pass
     @abstractmethod
     def forward_train(self, imgs, img_metas, **kwargs):
         """Placeholder for Forward function for training."""
@@ -136,8 +141,11 @@ class BaseSegmentor(BaseModule, metaclass=ABCMeta):
                 DDP, it means the batch size on each GPU), which is used for
                 averaging the logs.
         """
+        optimizer.zero_grad()
         losses = self(**data_batch)
         loss, log_vars = self._parse_losses(losses)
+        loss.backward()
+        optimizer.step()
 
         outputs = dict(
             loss=loss,

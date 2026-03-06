@@ -156,6 +156,11 @@ class DAFormerHead(BaseDecodeHead):
             sum(embed_dims), self.channels, **fusion_cfg)
 
     def forward(self, inputs):
+        x = self.forward_feat(inputs)
+        x = self.cls_seg(x)
+
+        return x
+    def forward_feat(self, inputs):
         x = inputs
         n, _, h, w = x[-1].shape
         # for f in x:
@@ -179,6 +184,4 @@ class DAFormerHead(BaseDecodeHead):
                     align_corners=self.align_corners)
 
         x = self.fuse_layer(torch.cat(list(_c.values()), dim=1))
-        x = self.cls_seg(x)
-
         return x
